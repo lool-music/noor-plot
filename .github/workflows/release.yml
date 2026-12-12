@@ -1,0 +1,49 @@
+name: Build and release
+
+# Builds NOOR Plot for Windows, macOS and Linux.
+# Push a tag such as v1.0.0 to publish a GitHub release with all the installers,
+# or run it by hand from the Actions tab (the builds are then kept as artifacts).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build (and publish on a tag)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then PUB=always; else PUB=never; fi
+          case "${{ runner.os }}" in
+            Windows) npx electron-builder --win --publish $PUB ;;
+            macOS)   npx electron-builder --mac --publish $PUB ;;
+            Linux)   npx electron-builder --linux --publish $PUB ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOOR-Plot-${{ runner.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: ignore

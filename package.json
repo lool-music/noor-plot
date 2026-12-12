@@ -1,0 +1,122 @@
+{
+  "name": "noor-plot",
+  "productName": "NOOR Plot",
+  "version": "1.0.0",
+  "description": "NOOR Plot (نور) — lighting plot, paperwork and visualizer for events",
+  "author": {
+    "name": "Dr. Mohammad Loay Alshawaheen",
+    "email": "lool-music@users.noreply.github.com"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.loolmusic.noorplot",
+    "productName": "NOOR Plot",
+    "copyright": "© 2026 Dr. Mohammad Loay Alshawaheen",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "artifactName": "NOOR-Plot-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "NOOR Plot",
+      "artifactName": "NOOR-Plot-${version}-Windows-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "NOOR-Plot-${version}-Windows-Portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "NOOR-Plot-${version}-macOS-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png",
+      "maintainer": "lool-music",
+      "synopsis": "Lighting plot, paperwork and visualizer for events"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "homepage": "https://github.com/lool-music/noor-plot",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lool-music/noor-plot.git"
+  }
+}
