@@ -1,18 +1,47 @@
 name: Build and release
 
-# Builds NOOR Plot for Windows, macOS and Linux.
-# Push a tag such as v1.0.0 to publish a GitHub release with all the installers,
-# or run it by hand from the Actions tab (the builds are then kept as artifacts).
+# Builds NOOR Plot for Windows, macOS and Linux and publishes the files on a GitHub release
+# named after the version in package.json (for example v1.0.0).
+# It runs on every push to main; raise "version" in package.json to publish a new release.
+# It can also be run by hand from the Actions tab.
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      publish: ${{ steps.v.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null | grep -q false; then
+            echo "Release $TAG is already published: build only, publish nothing."
+            echo "publish=never" >> "$GITHUB_OUTPUT"
+          else
+            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --target "$GITHUB_SHA" \
+              --title "NOOR Plot ${TAG#v}" --notes-file .github/release-notes.md
+            echo "publish=always" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: release
     strategy:
       fail-fast: false
       matrix:
@@ -25,17 +54,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build (and publish on a tag)
+      - name: Build and upload to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         shell: bash
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then PUB=always; else PUB=never; fi
           case "${{ runner.os }}" in
-            Windows) npx electron-builder --win --publish $PUB ;;
-            macOS)   npx electron-builder --mac --publish $PUB ;;
-            Linux)   npx electron-builder --linux --publish $PUB ;;
+            Windows) npx electron-builder --win --publish ${{ needs.release.outputs.publish }} ;;
+            macOS)   npx electron-builder --mac --publish ${{ needs.release.outputs.publish }} ;;
+            Linux)   npx electron-builder --linux --publish ${{ needs.release.outputs.publish }} ;;
           esac
       - uses: actions/upload-artifact@v4
         with:
@@ -47,3 +75,12 @@ jobs:
             dist/*.AppImage
             dist/*.deb
           if-no-files-found: ignore
+
+  publish:
+    needs: [release, build]
+    if: needs.release.outputs.publish == 'always'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit "${{ needs.release.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --draft=false --latest

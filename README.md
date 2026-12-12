@@ -43,11 +43,7 @@ npm run dist:linux   # or dist:win / dist:mac
 
 1. Replace `app/index.html` with the new build of the app. استبدل `app/index.html` بالنسخة الجديدة.
 2. Raise `version` in `package.json` (for example 1.0.1). ارفع رقم الإصدار في `package.json`.
-3. Commit, then push a tag with the same number: ثم ادفع وسماً بالرقم نفسه:
+3. Commit and push to `main`. ادفع التعديل إلى الفرع `main`.
 
-```bash
-git tag v1.0.1 && git push origin v1.0.1
-```
-
-GitHub Actions builds Windows, macOS and Linux and attaches the files to a new release in about 10–15 minutes.
-تبني GitHub Actions نسخ ويندوز وماك ولينكس وتُرفقها بإصدار جديد خلال 10–15 دقيقة تقريباً.
+GitHub Actions builds Windows, macOS and Linux and publishes them as release v1.0.1 in about 10–15 minutes. A push that keeps the same version builds the apps but changes no published release.
+تبني GitHub Actions نسخ ويندوز وماك ولينكس وتنشرها إصداراً جديداً خلال 10–15 دقيقة تقريباً. والدفع دون تغيير رقم الإصدار يبني النسخ دون أن يغيّر إصداراً منشوراً.
