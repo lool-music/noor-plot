@@ -37,6 +37,16 @@
       "LICENSE",
       "THIRD_PARTY_NOTICES.md"
     ],
+    "fileAssociations": [
+      {
+        "ext": "mvr",
+        "name": "MVR scene",
+        "description": "My Virtual Rig scene",
+        "mimeType": "application/x-mvr",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
     "extraResources": [
       "LICENSE",
       "THIRD_PARTY_NOTICES.md"

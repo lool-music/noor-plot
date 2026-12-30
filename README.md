@@ -39,7 +39,17 @@ The MVR export carries a GDTF profile for every fixture type in the plot, so the
 - **Built-in types** use a generic channel order defined by NOOR Plot. الأنواع المدمجة تستخدم ترتيب قنوات عاماً وضعه نور.
 - **Your own or renamed types** keep the channel count, with neutral names (Channel 1, Channel 2…). الأنواع التي تضيفها أو تعيد تسميتها تحتفظ بعدد القنوات بأسماء محايدة.
 
-Before programming a show, replace each one with the real fixture's GDTF file. قبل برمجة العرض استبدل كل تعريف بملف GDTF للجهاز الحقيقي.
+### Import · الاستيراد
+
+*File → Import MVR…* reads scenes from grandMA3, Vectorworks, Capture, Perastage and other MVR programs. Open the scene as a new plot, or update the open plot: fixtures are matched by their MVR identity, so a new patch comes in and your notes, colours and purposes stay. In the desktop app you can also open an `.mvr` file from the system.
+يقرأ الأمر *ملف ← استيراد MVR* المشاهد من grandMA3 وVectorworks وCapture وPerastage وغيرها. افتح المشهد كمخطط جديد أو حدّث به المخطط المفتوح: تُطابَق الأجهزة بهويتها في MVR، فيدخل التوزيع الجديد وتبقى ملاحظاتك وألوانك وأغراض الأجهزة. وفي تطبيق سطح المكتب يمكنك فتح ملف `.mvr` من النظام مباشرة.
+
+- The GDTF files that came with the scene stay on this computer and go out unchanged in the next MVR export. A saved `.json` plot does not contain them. ملفات GDTF القادمة مع المشهد تبقى على هذا الحاسوب وتخرج كما هي في التصدير التالي، ولا يحتويها ملف `.json` المحفوظ.
+- Trusses, scenery and other 3D objects are not imported yet. لا تُستورد الجسور والديكور والمجسمات بعد.
+
+### Before programming · قبل البرمجة
+
+Before programming a show, replace each generic profile with the real fixture's GDTF file. قبل برمجة العرض استبدل كل تعريف بملف GDTF للجهاز الحقيقي.
 
 ## Build from source · البناء من المصدر
 
