@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Dr. Mohammad Loay Alshawaheen. SPDX-License-Identifier: GPL-3.0-or-later
 // NOOR Plot desktop shell: opens the app in its own window, saves exports through a Save dialog,
 // opens outside links in the system browser, and keeps the window size between sessions.
 const { app, BrowserWindow, shell, Menu, dialog } = require('electron');
@@ -33,7 +34,8 @@ Menu.setApplicationMenu(Menu.buildFromTemplate([
   { role: 'editMenu' },
   { label: 'View', submenu: [{ role: 'reload' }, { role: 'togglefullscreen' }, { type: 'separator' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { type: 'separator' }, { role: 'toggleDevTools' }] },
   { role: 'windowMenu' },
-  { label: 'Help', submenu: [{ label: 'NOOR Plot on GitHub', click: () => shell.openExternal('https://github.com/lool-music/noor-plot') }] }
+  { label: 'Help', submenu: [{ label: 'NOOR Plot on GitHub', click: () => shell.openExternal('https://github.com/lool-music/noor-plot') },
+    { label: 'License (GPL-3.0-or-later)', click: () => shell.openExternal('https://github.com/lool-music/noor-plot/blob/main/LICENSE') }] }
 ]));
 
 if (!app.requestSingleInstanceLock()) app.quit();

@@ -1,13 +1,13 @@
 {
   "name": "noor-plot",
   "productName": "NOOR Plot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NOOR Plot (نور) — lighting plot, paperwork and visualizer for events",
   "author": {
     "name": "Dr. Mohammad Loay Alshawaheen",
     "email": "lool-music@users.noreply.github.com"
   },
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-or-later",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -33,7 +33,13 @@
       "main.js",
       "preload.js",
       "app/**/*",
-      "build/icon.png"
+      "build/icon.png",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "extraResources": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
     ],
     "artifactName": "NOOR-Plot-${version}-${os}-${arch}.${ext}",
     "win": {

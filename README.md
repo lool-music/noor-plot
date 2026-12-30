@@ -47,3 +47,8 @@ npm run dist:linux   # or dist:win / dist:mac
 
 GitHub Actions builds Windows, macOS and Linux and publishes them as release v1.0.1 in about 10–15 minutes. A push that keeps the same version builds the apps but changes no published release.
 تبني GitHub Actions نسخ ويندوز وماك ولينكس وتنشرها إصداراً جديداً خلال 10–15 دقيقة تقريباً. والدفع دون تغيير رقم الإصدار يبني النسخ دون أن يغيّر إصداراً منشوراً.
+
+## License · الرخصة
+
+NOOR Plot is free software under the **GNU General Public License, version 3 or later** (`GPL-3.0-or-later`): you may use, study, share and change it, and any version you distribute must stay under the same license with its source. It comes without any warranty. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+نور برنامج حر برخصة **GPL الإصدار 3 أو أحدث**: يحق لك استخدامه ودراسته ومشاركته وتعديله، وأي نسخة توزّعها تبقى بالرخصة نفسها مع كودها المصدري. ويُقدَّم دون أي ضمان.
