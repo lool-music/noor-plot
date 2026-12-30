@@ -31,6 +31,16 @@ The builds are not code-signed yet, so the system asks once before the first lau
 The app works offline. Exports (PDF, Word, CSV, MVR, video clips) open a Save dialog. Google web fonts load when the computer is online; without internet the system font is used.
 يعمل التطبيق دون إنترنت. وتفتح التصديرات نافذة الحفظ. تُحمَّل خطوط Google عند الاتصال بالإنترنت، وإلا يُستخدم خط النظام.
 
+## MVR and GDTF · ملفات MVR وGDTF
+
+The MVR export carries a GDTF profile for every fixture type in the plot, so the receiving app knows each mode and its channel count. These profiles are **not** manufacturer profiles:
+يحمل ملف MVR تعريف GDTF لكل نوع جهاز في المخطط، فيعرف البرنامج المستقبِل كل وضع وعدد قنواته. وهذه التعريفات **ليست** من الشركات الصانعة:
+
+- **Built-in types** use a generic channel order defined by NOOR Plot. الأنواع المدمجة تستخدم ترتيب قنوات عاماً وضعه نور.
+- **Your own or renamed types** keep the channel count, with neutral names (Channel 1, Channel 2…). الأنواع التي تضيفها أو تعيد تسميتها تحتفظ بعدد القنوات بأسماء محايدة.
+
+Before programming a show, replace each one with the real fixture's GDTF file. قبل برمجة العرض استبدل كل تعريف بملف GDTF للجهاز الحقيقي.
+
 ## Build from source · البناء من المصدر
 
 ```bash
