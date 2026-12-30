@@ -45,7 +45,9 @@ The MVR export carries a GDTF profile for every fixture type in the plot, so the
 يقرأ الأمر *ملف ← استيراد MVR* المشاهد من grandMA3 وVectorworks وCapture وPerastage وغيرها. افتح المشهد كمخطط جديد أو حدّث به المخطط المفتوح: تُطابَق الأجهزة بهويتها في MVR، فيدخل التوزيع الجديد وتبقى ملاحظاتك وألوانك وأغراض الأجهزة. وفي تطبيق سطح المكتب يمكنك فتح ملف `.mvr` من النظام مباشرة.
 
 - The GDTF files that came with the scene stay on this computer and go out unchanged in the next MVR export. A saved `.json` plot does not contain them. ملفات GDTF القادمة مع المشهد تبقى على هذا الحاسوب وتخرج كما هي في التصدير التالي، ولا يحتويها ملف `.json` المحفوظ.
-- Trusses, scenery and other 3D objects are not imported yet. لا تُستورد الجسور والديكور والمجسمات بعد.
+- Trusses and pipes come in as hanging positions: sections that touch become one line, and the fixtures on them are hung on it. Curved or sloped trusses are drawn as one level line. تدخل الجسور والمواسير كمواقع تعليق: تُدمج القطع المتلامسة في خط واحد وتُعلَّق عليه أجهزته. ويُرسم الجسر المنحني أو المائل خطاً أفقياً واحداً.
+- On export, imported trusses keep their own 3D models. Positions made in NOOR go out with a generic truss, pipe or boom model: it is not a rigging drawing. عند التصدير تحتفظ الجسور المستوردة بمجسماتها، وتخرج مواقع نور بمجسم عام لا يُعدّ مخطط تعليق.
+- Scenery and other 3D objects are not imported yet. لا يُستورد الديكور والمجسمات الأخرى بعد.
 
 ### Before programming · قبل البرمجة
 
